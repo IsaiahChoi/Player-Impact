@@ -1,0 +1,54 @@
+---
+# ============================================================
+# Bayesian Player Impact Model — Default Configuration
+# ============================================================
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # Optional path to real closing-line CSV; set to null to use synthetic data
+  market_lines_csv: null
+
+seasons:
+  train: [2021, 2022, 2023]
+  eval: [2024]
+
+model:
+  draws: 2000
+  tune: 2000
+  chains: 4
+  target_accept: 0.95
+  random_seed: 42
+
+glicko2:
+  tau: 0.5
+  default_mu: 1500.0
+  default_phi: 350.0
+  default_sigma: 0.06
+
+simulation:
+  n_sims: 10000
+  seed: 42
+
+market:
+  # Synthetic-line noise parameters
+  spread_noise_std: 3.0
+  total_noise_std: 4.0
+  # Effective std for margin-of-victory distribution (~NFL historical)
+  margin_std: 13.5
+
+mispricing:
+  threshold_spread: 1.5
+  threshold_total: 2.0
+  threshold_prob: 0.04
+
+visualization:
+  style: "seaborn-v0_8-whitegrid"
+  dpi: 150
+  figsize_wide: [16, 8]
+  figsize_square: [10, 10]
+  top_n_players: 30
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s  %(levelname)-8s  %(name)s — %(message)s"
